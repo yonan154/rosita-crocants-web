@@ -9,3 +9,5 @@
 .routeResult{display:grid;gap:6px;color:#542b1b;font-size:.94rem}
 .routeResult small,.routeError{font-size:.82rem;color:#64748b}
 .routeError{color:#b42318}
+
+.gpsStatus{display:block;color:#176b3a;background:#eaf7ee;border:1px solid #c8e8d1;border-radius:9px;padding:9px 11px;line-height:1.4}.routeError{display:block;color:#a32618;background:#fff0ed;border-radius:8px;padding:9px 11px;line-height:1.4}

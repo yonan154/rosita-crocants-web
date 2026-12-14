@@ -42,39 +42,28 @@ El archivo `.env.example` muestra los nombres de variables necesarios para Supab
 
 En Cloudflare Pages configúralas en **Settings → Environment variables** y vuelve a desplegar. Usa solo la clave pública/anon; nunca pongas `service_role` en el navegador.
 
-## Estado actual — importante
+## Estado de la actualización GPS y rutas
 
-La página incluye diseño responsive, logo, catálogo de muestra basado en la versión de ROSITA SISTEMA recuperada, búsqueda y carrito. Los precios y presentaciones deben confirmarse antes de abrir ventas.
+La página incluye catálogo, carrito, checkout, botón **USAR MI UBICACIÓN ACTUAL (GPS)** y cotización de ruta en carretera mediante la Edge Function `web-delivery-order`.
 
-El formulario de pedido invoca una Supabase Edge Function llamada `web-delivery-order`, pero esa función segura todavía **no está implementada** en este paquete. Por eso no se deben aceptar pedidos reales ni anunciar que el envío a `delivery_orders` está operativo todavía. Antes de producción hay que verificar el esquema y RLS de `delivery_customers` y `delivery_orders`, definir cómo se asigna `created_by`, validar precios y delivery en servidor, y desplegar la función Edge. No se debe insertar desde el navegador usando una clave privilegiada.
+La función conserva la validación del cliente, catálogo y precios, métodos Yape/Plin, estados iniciales pendientes y registro en `delivery_customers` / `delivery_orders`. La tarifa se recalcula en el servidor y se guarda en `delivery_orders.delivery_fee`; no se suma al subtotal de productos ni crea una venta (`sale_id` permanece NULL).
 
-También faltan por confirmar dirección/cobertura, tarifa de delivery, WhatsApp y redes oficiales. No se inventaron esos datos.
+### Secretos requeridos en Supabase Edge Functions
 
+- `GOOGLE_MAPS_API_KEY`: clave del servidor; nunca debe colocarse en variables `VITE_` ni en el navegador.
+- `ROSITA_ORIGIN_ADDRESS`: origen de Rosita Crocants. Debe corresponder a la ficha exacta del negocio en Google Maps.
+- `DELIVERY_RATE_PER_KM`: `1` (S/ 1.00 por km).
+- `DELIVERY_MIN_FEE`: `5` (mínimo S/ 5.00).
 
-## Función web-delivery-order (preparada, no desplegada)
+La fórmula es `máximo(S/ 5.00, kilómetros de ruta × S/ 1.00)`, redondeada hacia arriba a céntimos. El costo se presenta como referencial y se guarda separado de los productos.
 
-La Edge Function valida datos del cliente, pagos Yape/Plin, productos, cantidades y precios; recalcula el subtotal en el servidor y registra cliente/pedido en las tablas existentes. `created_by` y `sale_id` quedan NULL: no crea ventas ni comandas.
+### Antes de producción
 
-Antes de producción:
-- Configurar `SUPABASE_SERVICE_ROLE_KEY` como secreto de Edge Functions. Nunca en Cloudflare ni en el navegador.
-- Revisar RLS/permisos y desplegar primero en entorno de pruebas.
-- Confirmar tarifa de delivery: por ahora `delivery_fee` se guarda en 0.
-- El formulario tiene observaciones, pero `delivery_orders` no tiene columna para guardarlas.
-- La función valida contra una copia del catálogo de esta web; aún no consulta en vivo los precios del POS.
-- Añadir controles anti-abuso e idempotencia antes de aceptar pedidos públicos.
+1. Verificar que `ROSITA_ORIGIN_ADDRESS` resuelva a la ubicación exacta del local Rosita Crocants en Santa Anita. Si Google Maps interpreta otra ubicación, no desplegar hasta corregir el origen.
+2. Verificar que la clave tenga habilitada Routes API, restricciones apropiadas y límites de uso. La clave permanece como secreto de Supabase.
+3. Confirmar que `delivery_orders.delivery_fee` existe y es numérico, y que `delivery_customers.reference` admite el texto de referencia y coordenadas GPS. No se incluye ninguna migración SQL ni cambio de RLS.
+4. Probar primero en un proyecto/entorno de pruebas. No se han creado pedidos de prueba ni se ha desplegado esta función en producción.
 
+Cuando el cliente usa GPS, sus coordenadas se guardan junto a la referencia existente del cliente; no se agregan columnas ni se modifica el esquema. El costo de carrera permanece en `delivery_fee`, separado del subtotal y sin crear ventas.
 
-## Cotización automática de delivery por ruta (preparada)
-
-El checkout incluye un botón para cotizar la distancia por carretera y mostrar el costo de carrera separado del subtotal. La Edge Function `web-delivery-order` consulta Google Routes API desde el servidor y vuelve a calcular la tarifa al registrar el pedido; el navegador no puede enviar ni alterar el costo definitivo.
-
-Antes de habilitarlo, configura estos secretos en Supabase Edge Functions:
-
-- `GOOGLE_MAPS_API_KEY`: clave de Google Maps Platform con Routes API habilitada y restricciones apropiadas.
-- `ROSITA_ORIGIN_ADDRESS`: dirección exacta confirmada del local de Rosita Crocants (no usar una referencia de puesto/pasaje hasta verificarla).
-- `DELIVERY_RATE_PER_KM`: tarifa en soles por kilómetro, todavía pendiente de definir por el administrador.
-- `DELIVERY_MIN_FEE`: tarifa mínima en soles, todavía pendiente de definir por el administrador.
-
-La cotización no funcionará hasta que esos cuatro secretos estén configurados y la función esté desplegada. No se ha activado ningún servicio de Google ni se ha configurado una tarifa inventada. Google Maps Platform puede generar cargos según su plan y uso; revisar facturación y límites antes de habilitarla.
-
-La fórmula preparada es `máximo(tarifa mínima, kilómetros de ruta × tarifa por kilómetro)`. El costo se guarda en `delivery_orders.delivery_fee`, se devuelve al checkout y permanece separado de la venta de productos.
+La función no modifica el POS, inventario, caja, pagos confirmados ni pedidos existentes. No despliegues el ZIP directamente sobre el sitio activo sin completar las verificaciones anteriores.
