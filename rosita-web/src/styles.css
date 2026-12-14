@@ -11,3 +11,16 @@
 .routeError{color:#b42318}
 
 .gpsStatus{display:block;color:#176b3a;background:#eaf7ee;border:1px solid #c8e8d1;border-radius:9px;padding:9px 11px;line-height:1.4}.routeError{display:block;color:#a32618;background:#fff0ed;border-radius:8px;padding:9px 11px;line-height:1.4}
+
+/* Fotografías originales Rosita Crocants: se conserva la identidad visual aprobada */
+.heroFood{height:310px;width:min(440px,42vw)}
+.heroPhoto{width:100%;height:100%;object-fit:cover;border:7px solid #ffcf6c;border-radius:26px;box-shadow:0 18px 50px #1e090866}
+.heroFood>span{z-index:2}
+.productVisual img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
+.productVisual:has(img):before,.productVisual:has(img):after{display:none}
+.photoGallery{padding-top:50px;padding-bottom:60px}
+.galleryIntro{text-align:center;color:#80695c;margin:-12px auto 24px}
+.photoGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
+.photoGrid img{width:100%;height:210px;object-fit:cover;border-radius:15px;box-shadow:0 7px 20px #5b2a1018}
+@media(max-width:950px){.photoGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){.heroFood{width:210px;height:170px;right:-55px;bottom:8px;opacity:.95}.heroPhoto{border-width:4px;border-radius:18px}.photoGallery{padding-top:34px;padding-bottom:42px}.photoGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photoGrid img{height:165px}}
