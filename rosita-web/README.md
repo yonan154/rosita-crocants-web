@@ -67,3 +67,7 @@ La fórmula es `máximo(S/ 5.00, kilómetros de ruta × S/ 1.00)`, redondeada ha
 Cuando el cliente usa GPS, sus coordenadas se guardan junto a la referencia existente del cliente; no se agregan columnas ni se modifica el esquema. El costo de carrera permanece en `delivery_fee`, separado del subtotal y sin crear ventas.
 
 La función no modifica el POS, inventario, caja, pagos confirmados ni pedidos existentes. No despliegues el ZIP directamente sobre el sitio activo sin completar las verificaciones anteriores.
+
+
+### Fotografías locales de Rosita
+Las 10 fotografías originales están en `public/fotos-rosita/` y se sirven como archivos estáticos de Vite. No requieren Supabase Storage ni configuración de bucket.
