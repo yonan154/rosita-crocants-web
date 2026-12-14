@@ -1,3 +1,0 @@
-[functions.web-delivery-order]
-# Endpoint público de la tienda; la validación se realiza dentro de la función.
-verify_jwt = false
