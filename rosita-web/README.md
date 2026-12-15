@@ -89,3 +89,11 @@ Se reemplazó el arte del banner por una composición horizontal nueva, recortad
 
 
 V3: se añadieron los botones funcionales 'Haz tu pedido online' y 'Contáctanos' superpuestos en la parte superior del banner. Se conservan sus destinos (#carta y #contacto). No se modificaron catálogo, precios, pagos, GPS, Supabase ni pedidos.
+
+
+V4 - Correcciones solicitadas:
+- Reemplazado el logo del encabezado y el logo del banner por el archivo de logo nítido enviado por el usuario, sin redibujarlo.
+- Botones 'Haz tu pedido online' y 'Contáctanos' colocados en la franja superior del banner, por encima del texto de Promoción Navideña.
+- La sección Contacto ahora muestra 983 082 870 y 913 261 960 como enlaces telefónicos.
+- WhatsApp enlaza directamente al 983 082 870 (https://wa.me/51983082870).
+No se modificaron catálogo, precios, carrito, GPS, Supabase ni la función de pedidos.
