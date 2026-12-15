@@ -74,3 +74,11 @@ Las 10 fotografías originales están en `public/fotos-rosita/` y se sirven como
 
 
 Actualización de vista previa: el banner navideño reemplaza la imagen circular de pan en la portada. Se conserva el logo original del proyecto como archivo separado y se superpone sin redibujarlo en el banner. No se modificaron catálogo, precios, carrito, GPS ni la función de pedidos.
+
+
+Actualización de portada (banner navideño a todo el ancho):
+- El banner reemplaza por completo el contenido anterior de la portada donde aparecía el pan.
+- Se extiende de borde a borde dentro del área hero, debajo de la navegación y encima de la franja de beneficios.
+- La navegación superior y la franja de Delivery/Pago digital/Atención/Calidad se conservan.
+- Se superpone el archivo original public/logo-rosita.webp sobre el emblema circular del banner, sin modificar el archivo del logo.
+- No se modificaron catálogo, precios, carrito, GPS, lógica de pedidos ni funciones de Supabase.
