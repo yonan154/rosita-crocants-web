@@ -78,3 +78,17 @@
  .heroBannerActions .btn{font-size:10px!important;padding:7px 8px!important;gap:4px!important}
  .brand img{width:48px!important;height:48px!important;min-width:48px!important}
 }
+
+
+/* ROSITA V6: acciones debajo del banner, sin cubrir la promoción en ningún dispositivo */
+.heroBanner{position:relative!important;isolation:auto!important;width:100%!important;line-height:0!important}
+.heroBanner img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;object-position:center!important}
+.heroBannerActions{position:relative!important;inset:auto!important;transform:none!important;z-index:auto!important;width:100%!important;max-width:none!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;justify-content:center!important;gap:12px!important;padding:14px 16px!important;margin:0!important;background:#4b1709!important;border:0!important;border-radius:0!important;box-shadow:none!important;white-space:normal!important}
+.heroBannerActions .btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;min-height:46px!important;padding:12px 20px!important;font-size:14px!important;line-height:1.2!important;white-space:normal!important}
+@media(max-width:680px){
+ .heroBanner img{width:100%!important;height:auto!important;object-fit:contain!important}
+ .heroBannerActions{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:8px!important;padding:12px 14px!important}
+ .heroBannerActions .btn{width:100%!important;min-width:0!important;min-height:44px!important;padding:10px 8px!important;font-size:clamp(10px,2.8vw,13px)!important;gap:5px!important;text-align:center!important}
+ .heroBannerActions .btn svg{width:17px!important;height:17px!important;flex:0 0 auto!important}
+}
+@media(max-width:360px){.heroBannerActions{grid-template-columns:1fr!important}.heroBannerActions .btn{font-size:13px!important}}
