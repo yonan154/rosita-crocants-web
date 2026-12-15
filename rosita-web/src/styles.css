@@ -80,15 +80,23 @@
 }
 
 
-/* ROSITA V6: acciones debajo del banner, sin cubrir la promoción en ningún dispositivo */
-.heroBanner{position:relative!important;isolation:auto!important;width:100%!important;line-height:0!important}
+/* ROSITA RESPONSIVE FIX: banner libre y botones debajo, sin superposición */
+.heroBanner{position:relative!important;display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;line-height:0!important;isolation:auto!important}
 .heroBanner img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;object-position:center!important}
-.heroBannerActions{position:relative!important;inset:auto!important;transform:none!important;z-index:auto!important;width:100%!important;max-width:none!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;justify-content:center!important;gap:12px!important;padding:14px 16px!important;margin:0!important;background:#4b1709!important;border:0!important;border-radius:0!important;box-shadow:none!important;white-space:normal!important}
+.heroBannerActions{position:relative!important;inset:auto!important;transform:none!important;z-index:1!important;width:100%!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;justify-content:center!important;align-items:center!important;gap:12px!important;margin:0!important;padding:16px 14px!important;white-space:normal!important;background:#4b1709!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 .heroBannerActions .btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;min-height:46px!important;padding:12px 20px!important;font-size:14px!important;line-height:1.2!important;white-space:normal!important}
-@media(max-width:680px){
- .heroBanner img{width:100%!important;height:auto!important;object-fit:contain!important}
- .heroBannerActions{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:8px!important;padding:12px 14px!important}
- .heroBannerActions .btn{width:100%!important;min-width:0!important;min-height:44px!important;padding:10px 8px!important;font-size:clamp(10px,2.8vw,13px)!important;gap:5px!important;text-align:center!important}
- .heroBannerActions .btn svg{width:17px!important;height:17px!important;flex:0 0 auto!important}
-}
-@media(max-width:360px){.heroBannerActions{grid-template-columns:1fr!important}.heroBannerActions .btn{font-size:13px!important}}
+.hero .benefits{position:relative!important;width:100%!important;margin:0!important}
+@media(max-width:900px){.heroBanner img{width:100%!important;height:auto!important;object-fit:contain!important}.heroBannerActions{gap:10px!important;padding:14px 12px!important}.heroBannerActions .btn{font-size:13px!important;padding:11px 16px!important}}
+@media(max-width:600px){.heroBannerActions{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:8px!important;padding:12px 12px!important}.heroBannerActions .btn{width:100%!important;min-width:0!important;min-height:44px!important;padding:10px 8px!important;font-size:clamp(10px,3.1vw,13px)!important;gap:5px!important}.heroBannerActions .btn svg{width:17px!important;height:17px!important;flex:0 0 auto!important}}
+
+
+/* ROSITA: carrusel de promociones en portada, deslizable y adaptable */
+.heroCarousel{position:relative;width:100%;overflow:hidden;touch-action:pan-y;background:#4b1709}
+.heroCarousel .heroBanner{width:100%;line-height:0}
+.heroCarousel .heroBanner img{display:block;width:100%;height:auto;object-fit:contain}
+.heroArrow{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:44px;height:44px;border:1px solid #fff9;border-radius:50%;background:#351006b8;color:#fff;font-size:34px;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 14px #0005}
+.heroArrowPrev{left:16px}.heroArrowNext{right:16px}
+.heroDots{position:absolute;z-index:4;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:9px;padding:7px 11px;border-radius:20px;background:#35100699}
+.heroDots button{width:10px;height:10px;border:0;border-radius:50%;padding:0;background:#fff9;cursor:pointer}
+.heroDots button.active{width:25px;border-radius:8px;background:#ffb21b}
+@media(max-width:680px){.heroArrow{width:32px;height:32px;font-size:25px}.heroArrowPrev{left:7px}.heroArrowNext{right:7px}.heroDots{bottom:6px;gap:7px;padding:5px 8px}.heroDots button{width:8px;height:8px}.heroDots button.active{width:20px}}
