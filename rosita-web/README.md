@@ -97,3 +97,6 @@ V4 - Correcciones solicitadas:
 - La sección Contacto ahora muestra 983 082 870 y 913 261 960 como enlaces telefónicos.
 - WhatsApp enlaza directamente al 983 082 870 (https://wa.me/51983082870).
 No se modificaron catálogo, precios, carrito, GPS, Supabase ni la función de pedidos.
+
+
+V5: botones ubicados en la esquina superior izquierda del banner, antes del título PROMOCIÓN NAVIDEÑA; logo del encabezado y bloque Nosotros con object-fit contain para evitar recorte/deformación; contactos 983 082 870 y 913 261 960 y WhatsApp wa.me/51983082870.
