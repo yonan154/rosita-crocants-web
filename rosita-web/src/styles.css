@@ -21,3 +21,35 @@
  .heroFood{width:min(100%,520px);height:auto;max-height:none;margin:0 auto}
  .heroPromoImage{width:100%;height:auto;max-height:none;object-fit:contain}
 }
+
+/* Ajuste final ROSITA: banner navideño a todo el ancho del área hero */
+.hero{padding:0!important;overflow:hidden}
+.hero .heroBg{display:none}
+.hero .heroContent{display:block!important;width:100%!important;max-width:none!important;min-height:0!important;margin:0!important;padding:0!important}
+.heroBanner{display:block;width:100%;max-width:none;margin:0;padding:0;line-height:0}
+.heroBanner img{display:block;width:100%;height:auto;max-height:none;object-fit:cover;object-position:center}
+.hero .benefits{position:relative;margin:0}
+@media(max-width:900px){
+ .hero .heroContent{display:block!important;padding:0!important}
+ .heroBanner{width:100%;margin:0}
+ .heroBanner img{width:100%;height:auto;object-fit:contain}
+}
+
+/* CORRECCIÓN V2: la imagen del banner llena el espacio hero entre navegación y beneficios */
+.hero{display:block!important;padding:0!important;margin:0!important;min-height:0!important;overflow:hidden!important;background:#5a160d!important}
+.heroBanner{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;line-height:0!important}
+.heroBanner img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:cover!important;object-position:center!important}
+.hero .benefits{display:flex!important;width:100%!important;margin:0!important;position:relative!important}
+@media(max-width:900px){
+ .heroBanner img{width:100%!important;height:auto!important;object-fit:contain!important}
+ .hero .benefits{display:grid!important;grid-template-columns:1fr 1fr!important}
+}
+
+/* ROSITA V3: botones de acción superpuestos encima del banner */
+.heroBanner{position:relative!important}
+.heroBannerActions{position:absolute;z-index:5;top:18px;left:50%;transform:translateX(-50%);display:flex;justify-content:center;align-items:center;gap:12px;padding:10px 14px;background:rgba(55,16,7,.78);border:1px solid rgba(255,190,65,.75);border-radius:16px;box-shadow:0 5px 22px rgba(0,0,0,.3);white-space:nowrap}
+.heroBannerActions .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+@media(max-width:680px){
+ .heroBannerActions{top:8px;gap:6px;padding:6px 8px;border-radius:12px;max-width:calc(100% - 16px)}
+ .heroBannerActions .btn{font-size:11px;padding:8px 10px;gap:5px}
+}
