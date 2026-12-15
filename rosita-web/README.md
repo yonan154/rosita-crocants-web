@@ -100,3 +100,9 @@ No se modificaron catálogo, precios, carrito, GPS, Supabase ni la función de p
 
 
 V5: botones ubicados en la esquina superior izquierda del banner, antes del título PROMOCIÓN NAVIDEÑA; logo del encabezado y bloque Nosotros con object-fit contain para evitar recorte/deformación; contactos 983 082 870 y 913 261 960 y WhatsApp wa.me/51983082870.
+
+
+Actualización de imágenes de productos aprobada:
+- Chicharrón > Por kilo: public/plato-kilo-chicharron.webp
+- Caja china > Por kilo: public/plato-kilo-caja-china.webp
+Solo se cambiaron las dos fotografías de esas tarjetas. Precios, opciones de peso, porciones, catálogo restante, carrito, GPS, Supabase y pedidos permanecen sin cambios.
