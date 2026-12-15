@@ -71,3 +71,6 @@ La función no modifica el POS, inventario, caja, pagos confirmados ni pedidos e
 
 ### Fotografías locales de Rosita
 Las 10 fotografías originales están en `public/fotos-rosita/` y se sirven como archivos estáticos de Vite. No requieren Supabase Storage ni configuración de bucket.
+
+
+Actualización de vista previa: el banner navideño reemplaza la imagen circular de pan en la portada. Se conserva el logo original del proyecto como archivo separado y se superpone sin redibujarlo en el banner. No se modificaron catálogo, precios, carrito, GPS ni la función de pedidos.
