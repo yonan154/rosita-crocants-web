@@ -82,3 +82,7 @@ Actualización de portada (banner navideño a todo el ancho):
 - La navegación superior y la franja de Delivery/Pago digital/Atención/Calidad se conservan.
 - Se superpone el archivo original public/logo-rosita.webp sobre el emblema circular del banner, sin modificar el archivo del logo.
 - No se modificaron catálogo, precios, carrito, GPS, lógica de pedidos ni funciones de Supabase.
+
+
+CORRECCIÓN V2:
+Se reemplazó el arte del banner por una composición horizontal nueva, recortada para ocupar únicamente el espacio hero. La navegación superior y la franja de beneficios pertenecen al sitio React y permanecen independientes. Se mantiene el logo original como archivo superpuesto. No se alteraron precios, catálogo, carrito, GPS, Supabase ni lógica de pedidos.
