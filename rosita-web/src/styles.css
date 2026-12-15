@@ -100,3 +100,13 @@
 .heroDots button{width:10px;height:10px;border:0;border-radius:50%;padding:0;background:#fff9;cursor:pointer}
 .heroDots button.active{width:25px;border-radius:8px;background:#ffb21b}
 @media(max-width:680px){.heroArrow{width:32px;height:32px;font-size:25px}.heroArrowPrev{left:7px}.heroArrowNext{right:7px}.heroDots{bottom:6px;gap:7px;padding:5px 8px}.heroDots button{width:8px;height:8px}.heroDots button.active{width:20px}}
+
+
+/* ROSITA FIX FINAL: ambos banners usan el mismo ancho y la misma proporción nativa */
+.heroCarousel{display:block!important;width:100%!important;max-width:none!important;overflow:hidden!important}
+.heroCarousel .heroBanner{display:block!important;width:100%!important;max-width:none!important;aspect-ratio:1648 / 539!important;overflow:hidden!important}
+.heroCarousel .heroBanner img{display:block!important;width:100%!important;max-width:100%!important;height:100%!important;aspect-ratio:1648 / 539!important;object-fit:fill!important;object-position:center!important}
+@media(max-width:900px){
+ .heroCarousel .heroBanner{width:100%!important;aspect-ratio:1648 / 539!important}
+ .heroCarousel .heroBanner img{width:100%!important;height:100%!important;object-fit:fill!important}
+}
